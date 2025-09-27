@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>व्यापार वेबसाइट - प्रशासन पैनल</title>
+    import { neon } from '@netlify/neon';
+const sql = neon(); // automatically uses env NETLIFY_DATABASE_URL
+const [post] = await sql`SELECT * FROM posts WHERE id = ${postId}`;
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-color: #1f2937;
+            --light-color: #f8fafc;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(30, 64, 175, 0.9)), url('https://placeholder-image-service.onrender.com/image/1200x600?prompt=Modern%20business%20office%20with%20professional%20team%20working%20together&id=4614ee51-a00d-4144-a6e8-4d4f37baf9d2') center/cover;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Contact */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 2rem auto;
+            max-width: 1000px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-tab {
+            padding: 10px 20px;
+            background: var(--light-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .admin-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .admin-content {
+            display: none;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .upload-form {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .content-list {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .content-item {
+            background: white;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .content-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .edit-btn {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .delete-btn {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* Login Form */
+        .login-form {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Website Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">व्यापार नाम</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">होम</a></li>
+                    <li><a href="#services">सेवाएं</a></li>
+                    <li><a href="#about">हमारे बारे में</a></li>
+                    <li><a href="#contact">संपर्क</a></li>
+                    <li><a href="#" onclick="showAdminLogin()">प्रशासन</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>आपका विश्वसनीय व्यापार समाधान</h1>
+            <p>हम आपके व्यापार को अगले स्तर पर ले जाने के लिए उच्च गुणवत्ता वाली सेवाएं प्रदान करते हैं</p>
+            <a href="#contact" class="btn">अभी संपर्क करें</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">हमारी सेवाएं</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>व्यापार परामर्श</h3>
+                    <p>विशेषज्ञ सलाह और मार्गदर्शन के साथ अपने व्यापार को बढ़ाएं</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>वेब विकास</h3>
+                    <p>आधुनिक और प्रभावी वेबसाइटों का विकास और रखरखाव</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h3>डिजिटल मार्केटिंग</h3>
+                    <p>ऑनलाइन उपस्थिति बढ़ाने के लिए रणनीतिक मार्केटिंग समाधान</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">हमारे बारे में</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>20+ वर्षों का अनुभव</h3>
+                    <p>हम एक अनुभवी टीम हैं जो व्यापारों को उनके लक्ष्यों को प्राप्त करने में मदद करने के लिए समर्पित है। हमारा दृष्टिकोण गुणवत्ता, नवाचार और ग्राहक संतुष्टि पर केंद्रित है।</p>
+                    <p>हमारे पास विभिन्न उद्योगों में काम करने का व्यापक अनुभव है और हम हर परियोजना में उत्कृष्टता प्रदान करने के लिए प्रतिबद्ध हैं।</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://placeholder-image-service.onrender.com/image/500x400?prompt=Professional%20business%20team%20in%20modern%20office%20environment&id=4614ee51-a00d-4144-a6e8-4d4f37baf9d2" alt="Professional business team in modern office environment">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">संपर्क करें</h2>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">नाम</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">ईमेल</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">संदेश</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">संदेश भेजें</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>व्यापार नाम</h3>
+                    <p>आपके व्यापार के लिए विश्वसनीय समाधान</p>
+                </div>
+                <div class="footer-section">
+                    <h3>संपर्क जानकारी</h3>
+                    <p>ईमेल: info@vyapar.com</p>
+                    <p>फोन: +91 9876543210</p>
+                    <p>पता: व्यापार नगर, भारत</p>
+                </div>
+                <div class="footer-section">
+                    <h3>त्वरित लिंक</h3>
+                    <p><a href="#home">होम</a></p>
+                    <p><a href="#services">सेवाएं</a></p>
+                    <p><a href="#about">हमारे बारे में</a></p>
+                    <p><a href="#contact">संपर्क</a></p>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <p>© 2024 व्यापार नाम. सभी अधिकार सुरक्षित</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Login Form -->
+    <div id="adminLogin" class="login-form" style="display: none;">
+        <h2 style="text-align: center; margin-bottom: 2rem;">प्रशासन लॉगिन</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">उपयोगकर्ता नाम</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">पासवर्ड</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">लॉगिन</button>
+        </form>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <h2>वेबसाइट प्रशासन पैनल</h2>
+            <button class="btn" onclick="logoutAdmin()">लॉगआउट</button>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchTab('content')">सामग्री प्रबंधन</button>
+            <button class="admin-tab" onclick="switchTab('media')">मीडिया अपलोड</button>
+            <button class="admin-tab" onclick="switchTab('settings')">सेटिंग्स</button>
+        </div>
+
+        <!-- Content Management Tab -->
+        <div id="contentTab" class="admin-content active">
+            <h3>वेबसाइट सामग्री संपादित करें</h3>
+            
+            <div class="form-group">
+                <label>होम पेज शीर्षक</label>
+                <input type="text" id="homeTitle" value="आपका विश्वसनीय व्यापार समाधान">
+                <button class="btn" style="margin-top: 10px;" onclick="updateContent('homeTitle', 'hero')">अपडेट करें</button>
+            </div>
+
+            <div class="form-group">
+                <label>होम पेज विवरण</label>
+                <textarea id="homeDescription">हम आपके व्यापार को अगले स्तर पर ले जाने के लिए उच्च गुणवत्ता वाली सेवाएं प्रदान करते हैं</textarea>
+                <button class="btn" style="margin-top: 10px;" onclick="updateContent('homeDescription', 'hero')">अपडेट करें</button>
+            </div>
+
+            <h4 style="margin-top: 2rem;">सेवाएं संपादित करें</h4>
+            <div id="servicesList" class="content-list">
+                <!-- Services will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Media Upload Tab -->
+        <div id="mediaTab" class="admin-content">
+            <h3>मीडिया अपलोड</h3>
+            
+            <div class="upload-form">
+                <h4>छवि अपलोड करें</h4>
+                <div class="form-group">
+                    <label>छवि चुनें</label>
+                    <input type="file" id="imageUpload" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>छवि विवरण</label>
+                    <input type="text" id="imageDescription" placeholder="छवि का विवरण">
+                </div>
+                <button class="btn" onclick="uploadImage()">अपलोड करें</button>
+            </div>
+
+            <div class="upload-form">
+                <h4>वीडियो अपलोड करें</h4>
+                <div class="form-group">
+                    <label>वीडियो चुनें</label>
+                    <input type="file" id="videoUpload" accept="video/*">
+                </div>
+                <div class="form-group">
+                    <label>वीडियो विवरण</label>
+                    <input type="text" id="videoDescription" placeholder="वीडियो का विवरण">
+                </div>
+                <button class="btn" onclick="uploadVideo()">अपलोड करें</button>
+            </div>
+
+            <div class="upload-form">
+                <h4>दस्तावेज़ अपलोड करें</h4>
+                <div class="form-group">
+                    <label>दस्तावेज़ चुनें</label>
+                    <input type="file" id="documentUpload" accept=".pdf,.doc,.docx,.txt">
+                </div>
+                <div class="form-group">
+                    <label>दस्तावेज़ विवरण</label>
+                    <input type="text" id="documentDescription" placeholder="दस्तावेज़ का विवरण">
+                </div>
+                <button class="btn" onclick="uploadDocument()">अपलोड करें</button>
+            </div>
+
+            <h4 style="margin-top: 2rem;">अपलोड की गई मीडिया</h4>
+            <div id="mediaList" class="content-list">
+                <!-- Media items will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settingsTab" class="admin-content">
+            <h3>वेबसाइट सेटिंग्स</h3>
+            
+            <div class="form-group">
+                <label>वेबसाइट शीर्षक</label>
+                <input type="text" id="siteTitle" value="व्यापार वेबसाइट">
+            </div>
+
+            <div class="form-group">
+                <label>वेबसाइट विवरण</label>
+                <textarea id="siteDescription">आपकी व्यापार वेबसाइट का विवरण</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>संपर्क ईमेल</label>
+                <input type="email" id="contactEmail" value="info@vyapar.com">
+            </div>
+
+            <div class="form-group">
+                <label>संपर्क फोन</label>
+                <input type="tel" id="contactPhone" value="+91 9876543210">
+            </div>
+
+            <button class="btn" onclick="saveSettings()">सेटिंग्स सहेजें</button>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let websiteData = {
+            content: {
+                homeTitle: "आपका विश्वसनीय व्यापार समाधान",
+                homeDescription: "हम आपके व्यापार को अगले स्तर पर ले जाने के लिए उच्च गुणवत्ता वाली सेवाएं प्रदान करते हैं",
+                services: [
+                    {
+                        title: "व्यापार परामर्श",
+                        description: "विशेषज्ञ सलाह और मार्गदर्शन के साथ अपने व्यापार को बढ़ाएं",
+                        icon: "💼"
+                    },
+                    {
+                        title: "वेब विकास",
+                        description: "आधुनिक और प्रभावी वेबसाइटों का विकास और रखरखाव",
+                        icon: "🌐"
+                    },
+                    {
+                        title: "डिजिटल मार्केटिंग",
+                        description: "ऑनलाइन उपस्थिति बढ़ाने के लिए रणनीतिक मार्केटिंग समाधान",
+                        icon: "📈"
+                    }
+                ]
+            },
+            media:
